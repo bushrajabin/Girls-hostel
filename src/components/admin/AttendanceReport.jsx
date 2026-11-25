@@ -129,7 +129,7 @@ export default function AttendanceReport() {
                 <thead><tr><th>Date</th><th>Present</th><th>Absent</th><th>Leave</th><th>Marked by</th></tr></thead>
                 <tbody>
                   {daily.map(([d, v]) => (
-                    <tr key={d}><td>{d}</td><td>{v.Present}</td><td>{v.Absent}</td><td>{v.Leave}</td><td>{[...v.by].join(", ")}</td></tr>
+                    <tr termkey={d}><td>{d}</td><td>{v.Present}</td><td>{v.Absent}</td><td>{v.Leave}</td><td>{[...v.by].join(", ")}</td></tr>
                   ))}
                 </tbody>
               </table>
