@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { AuthProvider } from "./context/AuthContext";
 import { ToastProvider } from "./components/Toast";
+import InstallButton from "./components/InstallButton";
 import "./styles.css";
 
 function DevCredit() {
@@ -27,9 +28,17 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <ToastProvider>
         <AuthProvider>
           <App />
+          <InstallButton />
           <DevCredit />
         </AuthProvider>
       </ToastProvider>
     </BrowserRouter>
   </React.StrictMode>
 );
+
+// App install + offline ke liye service worker (sirf production build mein)
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
