@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../../supabaseClient";
 import { useToast } from "../Toast";
 import { useForm } from "../Common";
+import PhoneInput, { cleanPhone, isPhone } from "../PhoneInput";
 import { fetchAll, parseCSV, byRoom, downloadCSV } from "../../utils";
 import { FLOORS, floorLabel } from "../../constants";
 import { HostelPicker, SetupNotice, useHostels } from "./HostelPicker";
@@ -21,12 +22,13 @@ function readStudents(text) {
   body.forEach((r) => {
     const name = (r[iName] || "").trim().replace(/\s+/g, " ");
     const room = (r[iRoom] || "").trim();
-    const phone = iPhone >= 0 ? (r[iPhone] || "").trim() : "";
+    const phone = iPhone >= 0 ? cleanPhone(r[iPhone]) : "";
     if (!name || !room) return;
     const key = `${room}|${name.toLowerCase()}`;
     if (seen.has(key)) return;
     seen.add(key);
-    out.push({ name, room_number: room, phone: phone || null });
+    // 10 digit na ho to student add hoga, phone khaali rahega
+    out.push({ name, room_number: room, phone: isPhone(phone) ? phone : null });
   });
   return out;
 }
@@ -137,7 +139,7 @@ export default function StudentsAdmin() {
           <div className="filters">
             <div><label>Name</label><input type="text" required maxLength={80} {...bind("name")} /></div>
             <div><label>Room No.</label><input type="text" required maxLength={10} placeholder="e.g. 204" {...bind("room")} /></div>
-            <div><label>Phone (optional)</label><input type="tel" maxLength={15} {...bind("phone")} /></div>
+            <div><label>Phone (optional)</label><PhoneInput value={f.phone} onChange={(v) => setF((p) => ({ ...p, phone: v }))} /></div>
             <div><button className="btn small" type="submit" disabled={busy}>Add</button></div>
           </div>
         </form>
@@ -146,7 +148,7 @@ export default function StudentsAdmin() {
       <div className="card">
         <h2>Import many students (Excel / CSV)</h2>
         <p className="note" style={{ marginTop: 0 }}>
-          Columns: <b>Name, Room, Phone</b> (phone is optional). In Excel use File → Save As → CSV, then choose the file below,
+          Columns: <b>Name, Room, Phone</b> (phone is optional; a number that is not 10 digits is left blank). In Excel use File → Save As → CSV, then choose the file below,
           or paste the rows. Students already in the list are skipped, so it is safe to import again.
         </p>
         <div className="filters" style={{ marginTop: 10 }}>
@@ -219,16 +221,18 @@ function StudentRow({ s, onSaved }) {
     onSaved();
   }
 
+  // Purane number ko tabhi check karte hain jab use badla gaya ho
+  const badPhone = phone !== (s.phone || "") && phone !== "" && !isPhone(phone);
   const changed = room.trim() !== s.room_number || phone.trim() !== (s.phone || "");
   return (
     <tr style={s.active ? undefined : { opacity: 0.55 }}>
       <td><b>{s.name}</b></td>
       <td><input type="text" maxLength={10} value={room} onChange={(e) => setRoom(e.target.value)} style={{ width: 90 }} /></td>
       <td>{floorLabel(s.floor)}</td>
-      <td><input type="tel" maxLength={15} value={phone} onChange={(e) => setPhone(e.target.value)} style={{ width: 130 }} /></td>
+      <td><PhoneInput value={phone} onChange={setPhone} style={{ width: 130 }} /></td>
       <td>{s.active ? "Active" : "Inactive"}</td>
       <td style={{ whiteSpace: "nowrap" }}>
-        <button className="btn small" type="button" disabled={busy || !changed || !room.trim()} onClick={() => save({ room_number: room, phone: phone || null })}>Save</button>{" "}
+        <button className="btn small" type="button" disabled={busy || !changed || !room.trim() || badPhone} onClick={() => save({ room_number: room, phone: phone || null })}>Save</button>{" "}
         <button className="btn small ghost" type="button" disabled={busy} onClick={() => save({ active: !s.active })}>
           {s.active ? "Make inactive" : "Make active"}
         </button>
