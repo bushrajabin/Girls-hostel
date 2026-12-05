@@ -26,7 +26,7 @@ export default function FoodFeedback({ profile }) {
 
   async function submit(e) {
     e.preventDefault();
-    if (!rating) return toast("Pehle star rating chunein ⭐", "err");
+    if (!rating) return toast("Please select a star rating first ⭐", "err");
     setBusy(true);
     const { error } = await supabase.from("food_feedback").insert({
       student_id: profile.id,
@@ -39,7 +39,7 @@ export default function FoodFeedback({ profile }) {
     });
     setBusy(false);
     if (error) return toast("Error: " + error.message, "err");
-    toast("Feedback ke liye shukriya 🍽");
+    toast("Thank you for your feedback 🍽");
     setRating(0);
     setF((p) => ({ ...p, text: "" }));
     load();
@@ -62,14 +62,14 @@ export default function FoodFeedback({ profile }) {
           <label>Rating</label>
           <StarInput value={rating} onChange={setRating} />
           <label>Feedback (optional)</label>
-          <textarea maxLength={1000} placeholder="Khana kaisa laga? Kya improve ho sakta hai?" {...bind("text")} />
+          <textarea maxLength={1000} placeholder="How was the food? What can be improved?" {...bind("text")} />
           <button className="btn" type="submit" disabled={busy}>Submit Feedback</button>
         </form>
       </div>
 
       <div className="card">
         <h2> Previous Feedbacks</h2>
-        {rows && rows.length === 0 && <div className="empty">Abhi tak koi feedback nahi.</div>}
+        {rows && rows.length === 0 && <div className="empty">No feedback yet.</div>}
         {rows?.map((r) => (
           <div className="item" key={r.id}>
             <div className="head">

@@ -46,7 +46,7 @@ export default function SuggestionsAdmin() {
         Suggestion: s.message,
       }))
     );
-    if (!ok) toast("Export ke liye data nahi hai", "err");
+    if (!ok) toast("No data to export", "err");
   }
 
   return (

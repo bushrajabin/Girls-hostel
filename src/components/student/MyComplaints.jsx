@@ -24,10 +24,10 @@ export default function MyComplaints({ profile, tick }) {
 
   return (
     <div className="card">
-      <h2>Meri Complaints (Live Status)</h2>
-      {err && <div className="empty">Load nahi hua: {err}</div>}
+      <h2>My Complaints (Live Status)</h2>
+      {err && <div className="empty">Could not load: {err}</div>}
       {!err && rows === null && <div className="empty">Loading…</div>}
-      {rows && rows.length === 0 && <div className="empty">Abhi tak koi complaint nahi.</div>}
+      {rows && rows.length === 0 && <div className="empty">No complaints yet.</div>}
       {rows?.map((c) => (
         <div className="item" key={c.id}>
           <div className="head">

@@ -29,7 +29,7 @@ export default function ComplaintForm({ profile, onDone }) {
     });
     setBusy(false);
     if (error) return toast("Error: " + error.message, "err");
-    toast("Complaint submit ho gayi ✅");
+    toast("Complaint submitted ✅");
     setF((p) => ({ ...p, category: "", description: "" }));
     onDone();
   }

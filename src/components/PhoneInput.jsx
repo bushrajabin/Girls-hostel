@@ -18,7 +18,7 @@ export default function PhoneInput({ value, onChange, ...props }) {
         type="tel"
         inputMode="numeric"
         pattern="[0-9]{10}"
-        title="10 digit ka mobile number daalein"
+        title="Enter a 10-digit mobile number"
         placeholder="10-digit number"
         value={cleanPhone(value).slice(0, 10)}
         onChange={(e) => onChange(cleanPhone(e.target.value).slice(0, 10))}

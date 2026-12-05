@@ -48,19 +48,19 @@ export default function InstallPage() {
           <img src="/icons/icon-192.png" alt="MANUU logo" width="120" height="120" />
           <h2>Girls Hostel App</h2>
           {installed ? (
-            <p>App install ho gayi hai. Ab home screen se <b>Girls Hostel</b> kholein.</p>
+            <p>The app is installed. Open <b>Girls Hostel</b> from your home screen.</p>
           ) : (
             <>
-              <p className="note">Login aur complaint ke liye app download karein.</p>
+              <p className="note">Download the app to log in and raise complaints.</p>
               <button className="btn" type="button" onClick={download}>Download App</button>
               {help && (
                 <p className="note">
                   {isIOS() ? (
-                    <>Safari mein <b>Share</b> button dabayein, phir <b>Add to Home Screen</b>.</>
+                    <>In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</>
                   ) : (
-                    <>Chrome mein ⋮ menu kholein, phir <b>Install app</b> ya <b>Add to Home screen</b>.</>
+                    <>In Chrome, open the ⋮ menu, then tap <b>Install app</b> or <b>Add to Home screen</b>.</>
                   )}{" "}
-                  Pehle se install hai to home screen se kholein.
+                  If it is already installed, open it from your home screen.
                 </p>
               )}
             </>

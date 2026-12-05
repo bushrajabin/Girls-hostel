@@ -52,7 +52,7 @@ function CompleteProfile({ profile }) {
       p_phone: cleanPhone(f.phone),
     });
     setBusy(false);
-    if (error) return toast("Save nahi hua: " + error.message, "err");
+    if (error) return toast("Could not save: " + error.message, "err");
     await refresh();
   }
 
@@ -61,9 +61,9 @@ function CompleteProfile({ profile }) {
       <Topbar title="Girls Hostel Portal" />
       <div className="container narrow">
         <div className="card">
-          <h2>Bas ek step aur</h2>
+          <h2>Just one more step</h2>
           <p className="note">
-            Complaint sahi room tak pahunchane ke liye room number aur contact number daalein.
+            Enter your room number and contact number so that complaints reach the right room.
             {profile.email && <> (Signed in as {profile.email})</>}
           </p>
           <form onSubmit={submit}>
@@ -82,7 +82,7 @@ function CompleteProfile({ profile }) {
             <button className="btn" type="submit" disabled={busy}>Save and continue</button>
           </form>
           <p className="note center">
-            <button className="link" type="button" onClick={signOut}>Dusre account se login karein</button>
+            <button className="link" type="button" onClick={signOut}>Log in with another account</button>
           </p>
         </div>
       </div>
@@ -129,7 +129,7 @@ function AuthScreen() {
       });
       if (error) toast(error.message, "err");
       else if (!data.session) {
-        toast("Registration ho gayi! Email confirm karke login karein.");
+        toast("Registration successful! Confirm your email, then log in.");
         setMode("login");
       }
     }
@@ -274,7 +274,7 @@ function Portal({ profile }) {
         { event: "UPDATE", schema: "public", table: "complaints", filter: `student_id=eq.${profile.id}` },
         () => {
           setTick((t) => t + 1);
-          toast("Aapki complaint ka status update hua 🔔");
+          toast("Your complaint status was updated 🔔");
         }
       )
       .subscribe();
