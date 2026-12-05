@@ -57,11 +57,11 @@ export function ConfigWarning() {
   return (
     <div className="container narrow">
       <div className="card">
-        <h2>⚠️ Supabase setup baaki hai</h2>
+        <h2>⚠️ Supabase setup is pending</h2>
         <p>
-          Project folder me <code>.env</code> file banayein (<code>.env.example</code> copy karke) aur
-          apna <b>VITE_SUPABASE_URL</b> aur <b>VITE_SUPABASE_ANON_KEY</b> daalein. Phir app dobara
-          start / build karein.
+          Create a <code>.env</code> file in the project folder (copy <code>.env.example</code>) and
+          add your <b>VITE_SUPABASE_URL</b> and <b>VITE_SUPABASE_ANON_KEY</b>. Then start or build
+          the app again.
         </p>
       </div>
     </div>

@@ -32,7 +32,7 @@ export default function Suggestions({ profile }) {
     });
     setBusy(false);
     if (error) return toast("Error: " + error.message, "err");
-    toast("Suggestion mil gaya 💡");
+    toast("Suggestion received 💡");
     setText("");
     load();
   }

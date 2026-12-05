@@ -66,7 +66,7 @@ export default function FoodAdmin() {
         Room: r.room_number,
       }))
     );
-    if (!ok) toast("Export ke liye data nahi hai", "err");
+    if (!ok) toast("No data to export", "err");
   }
 
   return (
@@ -121,7 +121,7 @@ export default function FoodAdmin() {
             </tbody>
           </table>
         </div>
-        {loaded && rows.length === 0 && <div className="empty">Koi feedback nahi mila.</div>}
+        {loaded && rows.length === 0 && <div className="empty">No feedback found.</div>}
       </div>
     </>
   );

@@ -97,7 +97,7 @@ export default function AttendanceAdmin() {
     setBusy(false);
     if (err) return toast("Save failed: " + err.message, "err");
     try { localStorage.setItem(NAME_KEY, name); } catch { /* ignore */ }
-    toast(`Attendance saved for ${rows.length} student${rows.length > 1 ? "s" : ""}. Ab edit nahi hoga.`, "ok");
+    toast(`Attendance saved for ${rows.length} student${rows.length > 1 ? "s" : ""}. It can no longer be edited.`, "ok");
     load();
   }
 
@@ -168,7 +168,7 @@ export default function AttendanceAdmin() {
           </button>
         </div>
         <p className="note">
-          Tap Present / Absent / Leave for each student, then Save. Ek baar save hone ke baad attendance edit nahi ho sakti (🔒).
+          Tap Present / Absent / Leave for each student, then Save. Once saved, attendance cannot be edited (🔒).
         </p>
       </div>
 

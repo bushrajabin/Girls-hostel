@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../components/Toast";
+import PhoneInput, { cleanPhone } from "../components/PhoneInput";
 import { PageLoader, Tabs, Topbar, useForm } from "../components/Common";
 import ComplaintForm from "../components/student/ComplaintForm";
 import MyComplaints from "../components/student/MyComplaints";
@@ -36,7 +37,7 @@ function CompleteProfile({ profile }) {
   const { refresh, signOut } = useAuth();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
-  const [f, , bind] = useForm({
+  const [f, setF, bind] = useForm({
     name: profile.full_name || "",
     room: profile.room_number || "",
     phone: profile.phone || "",
@@ -48,10 +49,10 @@ function CompleteProfile({ profile }) {
     const { error } = await supabase.rpc("complete_profile", {
       p_name: f.name.trim(),
       p_room: f.room.trim(),
-      p_phone: f.phone.trim(),
+      p_phone: cleanPhone(f.phone),
     });
     setBusy(false);
-    if (error) return toast("Save nahi hua: " + error.message, "err");
+    if (error) return toast("Could not save: " + error.message, "err");
     await refresh();
   }
 
@@ -60,9 +61,9 @@ function CompleteProfile({ profile }) {
       <Topbar title="Girls Hostel Portal" />
       <div className="container narrow">
         <div className="card">
-          <h2>Bas ek step aur</h2>
+          <h2>Just one more step</h2>
           <p className="note">
-            Complaint sahi room tak pahunchane ke liye room number aur contact number daalein.
+            Enter your room number and contact number so that complaints reach the right room.
             {profile.email && <> (Signed in as {profile.email})</>}
           </p>
           <form onSubmit={submit}>
@@ -75,13 +76,13 @@ function CompleteProfile({ profile }) {
               </div>
               <div>
                 <label>Contact Number</label>
-                <input type="tel" required pattern="[0-9+\- ]{10,15}" placeholder="10-digit number" {...bind("phone")} />
+                <PhoneInput required value={f.phone} onChange={(v) => setF((p) => ({ ...p, phone: v }))} />
               </div>
             </div>
             <button className="btn" type="submit" disabled={busy}>Save and continue</button>
           </form>
           <p className="note center">
-            <button className="link" type="button" onClick={signOut}>Dusre account se login karein</button>
+            <button className="link" type="button" onClick={signOut}>Log in with another account</button>
           </p>
         </div>
       </div>
@@ -95,7 +96,7 @@ function AuthScreen() {
   const [mode, setMode] = useState("login");
   const [busy, setBusy] = useState(false);
   const [forgot, setForgot] = useState(false);
-  const [f, , bind] = useForm({ email: "", password: "", name: "", room: "", phone: "" });
+  const [f, setF, bind] = useForm({ email: "", password: "", name: "", room: "", phone: "" });
 
   async function googleLogin() {
     setBusy(true);
@@ -123,12 +124,12 @@ function AuthScreen() {
         email: f.email.trim(),
         password: f.password,
         options: {
-          data: { full_name: f.name.trim(), room_number: f.room.trim(), phone: f.phone.trim() },
+          data: { full_name: f.name.trim(), room_number: f.room.trim(), phone: cleanPhone(f.phone) },
         },
       });
       if (error) toast(error.message, "err");
       else if (!data.session) {
-        toast("Registration ho gayi! Email confirm karke login karein.");
+        toast("Registration successful! Confirm your email, then log in.");
         setMode("login");
       }
     }
@@ -159,7 +160,7 @@ function AuthScreen() {
                   </div>
                   <div>
                     <label>Contact Number</label>
-                    <input type="tel" required pattern="[0-9+\- ]{10,15}" placeholder="10-digit number" {...bind("phone")} />
+                    <PhoneInput required value={f.phone} onChange={(v) => setF((p) => ({ ...p, phone: v }))} />
                   </div>
                 </div>
               </>
@@ -273,7 +274,7 @@ function Portal({ profile }) {
         { event: "UPDATE", schema: "public", table: "complaints", filter: `student_id=eq.${profile.id}` },
         () => {
           setTick((t) => t + 1);
-          toast("Aapki complaint ka status update hua 🔔");
+          toast("Your complaint status was updated 🔔");
         }
       )
       .subscribe();

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { supabase } from "../../supabaseClient";
 import { useToast } from "../Toast";
 import { useForm } from "../Common";
+import PhoneInput, { cleanPhone } from "../PhoneInput";
 import { CATEGORIES } from "../../constants";
 
 export default function ComplaintForm({ profile, onDone }) {
@@ -22,13 +23,13 @@ export default function ComplaintForm({ profile, onDone }) {
       student_id: profile.id,
       student_name: f.name.trim(),
       room_number: f.room.trim(),
-      contact: f.contact.trim(),
+      contact: cleanPhone(f.contact),
       category: f.category,
       description: f.description.trim(),
     });
     setBusy(false);
     if (error) return toast("Error: " + error.message, "err");
-    toast("Complaint submit ho gayi ✅");
+    toast("Complaint submitted ✅");
     setF((p) => ({ ...p, category: "", description: "" }));
     onDone();
   }
@@ -42,7 +43,7 @@ export default function ComplaintForm({ profile, onDone }) {
           <div><label>Room Number</label><input type="text" required {...bind("room")} /></div>
         </div>
         <div className="row">
-          <div><label>Contact Info</label><input type="tel" required {...bind("contact")} /></div>
+          <div><label>Contact Number</label><PhoneInput required value={f.contact} onChange={(v) => setF((p) => ({ ...p, contact: v }))} /></div>
           <div>
             <label>Problem Category</label>
             <select required {...bind("category")}>

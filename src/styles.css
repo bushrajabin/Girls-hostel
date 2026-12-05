@@ -675,3 +675,20 @@ tr.is-new td {
   background: var(--warn);
   color: #fff;
 }
+
+/* Phone number with +91 */
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phone span {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.phone input {
+  flex: 1;
+  min-width: 0;
+}
